@@ -323,6 +323,7 @@ namespace Pulumi.AzureAD
         /// <summary>
         /// A `Features` block as described below.
         /// </summary>
+        [Obsolete(@"This block has been renamed to `FeatureTags` and will be removed in version 3.0 of the provider")]
         public readonly ImmutableArray<Outputs.GetServicePrincipalFeatureResult> Features;
         /// <summary>
         /// Home page or landing page of the associated application.
@@ -461,7 +462,9 @@ namespace Pulumi.AzureAD
             Description = description;
             DisplayName = displayName;
             FeatureTags = featureTags;
+#pragma warning disable CS0618
             Features = features;
+#pragma warning restore CS0618
             HomepageUrl = homepageUrl;
             Id = id;
             LoginUrl = loginUrl;

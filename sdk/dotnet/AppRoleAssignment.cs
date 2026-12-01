@@ -52,12 +52,12 @@ namespace Pulumi.AzureAD
     ///                 {
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds.User_Read_All),
+    ///                         Id = msgraph.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds["User.Read.All"]),
     ///                         Type = "Role",
     ///                     },
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds.User_ReadWrite),
+    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds["User.ReadWrite"]),
     ///                         Type = "Scope",
     ///                     },
     ///                 },
@@ -72,7 +72,7 @@ namespace Pulumi.AzureAD
     /// 
     ///     var exampleAppRoleAssignment = new AzureAD.AppRoleAssignment("example", new()
     ///     {
-    ///         AppRoleId = msgraph.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds.User_Read_All),
+    ///         AppRoleId = msgraph.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds["User.Read.All"]),
     ///         PrincipalObjectId = exampleServicePrincipal.ObjectId,
     ///         ResourceObjectId = msgraph.ObjectId,
     ///     });
@@ -127,7 +127,7 @@ namespace Pulumi.AzureAD
     ///                 {
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = internalServicePrincipal.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds.Query_All),
+    ///                         Id = internalServicePrincipal.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds["Query.All"]),
     ///                         Type = "Role",
     ///                     },
     ///                 },
@@ -142,7 +142,7 @@ namespace Pulumi.AzureAD
     /// 
     ///     var exampleAppRoleAssignment = new AzureAD.AppRoleAssignment("example", new()
     ///     {
-    ///         AppRoleId = internalServicePrincipal.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds.Query_All),
+    ///         AppRoleId = internalServicePrincipal.AppRoleIds.Apply(appRoleIds =&gt; appRoleIds["Query.All"]),
     ///         PrincipalObjectId = exampleServicePrincipal.ObjectId,
     ///         ResourceObjectId = internalServicePrincipal.ObjectId,
     ///     });
