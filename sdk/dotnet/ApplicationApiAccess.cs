@@ -38,7 +38,7 @@ namespace Pulumi.AzureAD
     /// 
     ///     var msgraph = AzureAD.GetServicePrincipal.Invoke(new()
     ///     {
-    ///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult =&gt; getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+    ///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult =&gt; getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
     ///     });
     /// 
     ///     var example = new AzureAD.ApplicationRegistration("example", new()
@@ -49,15 +49,15 @@ namespace Pulumi.AzureAD
     ///     var exampleMsgraph = new AzureAD.ApplicationApiAccess("example_msgraph", new()
     ///     {
     ///         ApplicationId = example.Id,
-    ///         ApiClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult =&gt; getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+    ///         ApiClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult =&gt; getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
     ///         RoleIds = new[]
     ///         {
-    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.AppRoleIds?.Group_Read_All),
-    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.AppRoleIds?.User_Read_All),
+    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.AppRoleIds["Group.Read.All"]),
+    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.AppRoleIds["User.Read.All"]),
     ///         },
     ///         ScopeIds = new[]
     ///         {
-    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.Oauth2PermissionScopeIds?.User_ReadWrite),
+    ///             msgraph.Apply(getServicePrincipalResult =&gt; getServicePrincipalResult.Oauth2PermissionScopeIds["User.ReadWrite"]),
     ///         },
     ///     });
     /// 

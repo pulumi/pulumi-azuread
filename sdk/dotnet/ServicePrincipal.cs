@@ -228,6 +228,7 @@ namespace Pulumi.AzureAD
         /// Block of features to configure for this service principal using tags
         /// </summary>
         [Output("features")]
+        [Obsolete(@"This block has been renamed to `FeatureTags` and will be removed in version 3.0 of the provider")]
         public Output<ImmutableArray<Outputs.ServicePrincipalFeature>> Features { get; private set; } = null!;
 
         /// <summary>

@@ -113,6 +113,7 @@ namespace Pulumi.AzureAD
         /// A relative duration for which the password is valid until, for example `240h` (10 days) or `2400h30m`. Changing this field forces a new resource to be created.
         /// </summary>
         [Output("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Output<string?> EndDateRelative { get; private set; } = null!;
 
         /// <summary>
@@ -211,6 +212,7 @@ namespace Pulumi.AzureAD
         /// A relative duration for which the password is valid until, for example `240h` (10 days) or `2400h30m`. Changing this field forces a new resource to be created.
         /// </summary>
         [Input("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Input<string>? EndDateRelative { get; set; }
 
         [Input("rotateWhenChanged")]
@@ -261,6 +263,7 @@ namespace Pulumi.AzureAD
         /// A relative duration for which the password is valid until, for example `240h` (10 days) or `2400h30m`. Changing this field forces a new resource to be created.
         /// </summary>
         [Input("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Input<string>? EndDateRelative { get; set; }
 
         /// <summary>

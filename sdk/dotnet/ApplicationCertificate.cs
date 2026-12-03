@@ -242,6 +242,7 @@ namespace Pulumi.AzureAD
         /// &gt; One of `EndDate` or `EndDateRelative` must be specified. The maximum allowed duration is determined by Azure AD and is typically around 2 years from the creation date.
         /// </summary>
         [Output("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Output<string?> EndDateRelative { get; private set; } = null!;
 
         /// <summary>
@@ -344,6 +345,7 @@ namespace Pulumi.AzureAD
         /// &gt; One of `EndDate` or `EndDateRelative` must be specified. The maximum allowed duration is determined by Azure AD and is typically around 2 years from the creation date.
         /// </summary>
         [Input("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Input<string>? EndDateRelative { get; set; }
 
         /// <summary>
@@ -414,6 +416,7 @@ namespace Pulumi.AzureAD
         /// &gt; One of `EndDate` or `EndDateRelative` must be specified. The maximum allowed duration is determined by Azure AD and is typically around 2 years from the creation date.
         /// </summary>
         [Input("endDateRelative")]
+        [Obsolete(@"The `EndDateRelative` property is deprecated and will be removed in a future version of the AzureAD provider. Please instead use the Terraform `timeadd()` function to calculate a value for the `EndDate` property.")]
         public Input<string>? EndDateRelative { get; set; }
 
         /// <summary>

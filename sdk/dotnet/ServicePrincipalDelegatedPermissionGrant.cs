@@ -52,12 +52,12 @@ namespace Pulumi.AzureAD
     ///                 {
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds.Openid),
+    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds["openid"]),
     ///                         Type = "Scope",
     ///                     },
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds.User_Read),
+    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds["User.Read"]),
     ///                         Type = "Scope",
     ///                     },
     ///                 },
@@ -114,12 +114,12 @@ namespace Pulumi.AzureAD
     ///                 {
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds.Openid),
+    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds["openid"]),
     ///                         Type = "Scope",
     ///                     },
     ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
     ///                     {
-    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds.User_Read),
+    ///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds =&gt; oauth2PermissionScopeIds["User.Read"]),
     ///                         Type = "Scope",
     ///                     },
     ///                 },
