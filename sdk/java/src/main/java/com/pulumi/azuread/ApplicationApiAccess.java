@@ -72,9 +72,9 @@ import javax.annotation.Nullable;
  *             .applicationId(example.id())
  *             .apiClientId(wellKnown.result().MicrosoftGraph())
  *             .roleIds(            
- *                 msgraph.appRoleIds().Group.Read.All(),
- *                 msgraph.appRoleIds().User.Read.All())
- *             .scopeIds(msgraph.oauth2PermissionScopeIds().User.ReadWrite())
+ *                 msgraph.appRoleIds().Group_Read_All(),
+ *                 msgraph.appRoleIds().User_Read_All())
+ *             .scopeIds(msgraph.oauth2PermissionScopeIds().User_ReadWrite())
  *             .build());
  * 
  *     }
