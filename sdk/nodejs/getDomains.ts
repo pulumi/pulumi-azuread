@@ -24,7 +24,7 @@ import * as utilities from "./utilities";
  * import * as azuread from "@pulumi/azuread";
  *
  * const aadDomains = azuread.getDomains({});
- * export const domainNames = aadDomains.then(aadDomains => aadDomains.domains.map(__item => __item.domainName));
+ * export const domainNames = aadDomains.then(aadDomains => aadDomains.domains!.map(__item => __item.domainName));
  * ```
  */
 export function getDomains(args?: GetDomainsArgs, opts?: pulumi.InvokeOptions): Promise<GetDomainsResult> {
@@ -112,7 +112,7 @@ export interface GetDomainsResult {
  * import * as azuread from "@pulumi/azuread";
  *
  * const aadDomains = azuread.getDomains({});
- * export const domainNames = aadDomains.then(aadDomains => aadDomains.domains.map(__item => __item.domainName));
+ * export const domainNames = aadDomains.then(aadDomains => aadDomains.domains!.map(__item => __item.domainName));
  * ```
  */
 export function getDomainsOutput(args?: GetDomainsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDomainsResult> {

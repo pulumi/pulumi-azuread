@@ -180,8 +180,8 @@ def get_authentication_strength_policy(display_name: Optional[_builtins.str] = N
         display_name=pulumi.get(__ret__, 'display_name'),
         id=pulumi.get(__ret__, 'id'),
         object_id=pulumi.get(__ret__, 'object_id'))
-def get_authentication_strength_policy_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              object_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_authentication_strength_policy_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              object_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticationStrengthPolicyResult]:
     """
     Use this data source to retrieve information about an authentication strength policy within Azure Active Directory. This can be used to read either the built-in policies supplied by Microsoft, or custom policies created in the tenant.
