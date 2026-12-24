@@ -142,9 +142,10 @@ def get_domains(admin_managed: Optional[_builtins.bool] = None,
     ```python
     import pulumi
     import pulumi_azuread as azuread
+    import typing
 
     aad_domains = azuread.get_domains()
-    pulumi.export("domainNames", [__item.domain_name for __item in aad_domains.domains])
+    pulumi.export("domainNames", [__item.domain_name for __item in typing.cast(typing.Iterable, aad_domains.domains)])
     ```
 
 
@@ -176,12 +177,12 @@ def get_domains(admin_managed: Optional[_builtins.bool] = None,
         only_initial=pulumi.get(__ret__, 'only_initial'),
         only_root=pulumi.get(__ret__, 'only_root'),
         supports_services=pulumi.get(__ret__, 'supports_services'))
-def get_domains_output(admin_managed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       include_unverified: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       only_default: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       only_initial: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       only_root: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       supports_services: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_domains_output(admin_managed: pulumi.Input[Optional[_builtins.bool]] = None,
+                       include_unverified: pulumi.Input[Optional[_builtins.bool]] = None,
+                       only_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                       only_initial: pulumi.Input[Optional[_builtins.bool]] = None,
+                       only_root: pulumi.Input[Optional[_builtins.bool]] = None,
+                       supports_services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsResult]:
     """
     Use this data source to access information about existing Domains within Azure Active Directory.
@@ -199,9 +200,10 @@ def get_domains_output(admin_managed: pulumi.Input[Optional[Optional[_builtins.b
     ```python
     import pulumi
     import pulumi_azuread as azuread
+    import typing
 
     aad_domains = azuread.get_domains()
-    pulumi.export("domainNames", [__item.domain_name for __item in aad_domains.domains])
+    pulumi.export("domainNames", [__item.domain_name for __item in typing.cast(typing.Iterable, aad_domains.domains)])
     ```
 
 

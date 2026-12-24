@@ -205,42 +205,43 @@ import (
 //	"github.com/pulumiverse/pulumi-time/sdk/go/time"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// current, err := azuread.GetClientConfig(ctx, map[string]interface{}{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// example, err := time.NewRotating(ctx, "example", &time.RotatingArgs{
-// RotationDays: pulumi.Int(180),
-// })
-// if err != nil {
-// return err
-// }
-// exampleApplication, err := azuread.NewApplication(ctx, "example", &azuread.ApplicationArgs{
-// DisplayName: pulumi.String("example"),
-// Owners: pulumi.StringArray{
-// pulumi.String(current.ObjectId),
-// },
-// Password: &azuread.ApplicationPasswordTypeArgs{
-// DisplayName: pulumi.String("MySecret-1"),
-// StartDate: example.ID(),
-// EndDate: std.TimeaddOutput(ctx, std.TimeaddOutputArgs{
-// Duration: example.ID(),
-// Timestamp: pulumi.String("4320h"),
-// }, nil).Result(),
-// },
-// })
-// if err != nil {
-// return err
-// }
-// ctx.Export("examplePassword", exampleApplication.Password.ApplyT(func(password *azuread.ApplicationPasswordType) (*interface{}, error) {
-// return &password[0].Value, nil
-// }).(pulumi.Interface{}PtrOutput))
-// return nil
-// })
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			current, err := azuread.GetClientConfig(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			example, err := time.NewRotating(ctx, "example", &time.RotatingArgs{
+//				RotationDays: pulumi.Int(180),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleApplication, err := azuread.NewApplication(ctx, "example", &azuread.ApplicationArgs{
+//				DisplayName: pulumi.String("example"),
+//				Owners: pulumi.StringArray{
+//					pulumi.String(current.ObjectId),
+//				},
+//				Password: &azuread.ApplicationPasswordTypeArgs{
+//					DisplayName: pulumi.String("MySecret-1"),
+//					StartDate:   example.ID(),
+//					EndDate: std.TimeaddOutput(ctx, std.TimeaddOutputArgs{
+//						Duration:  example.ID(),
+//						Timestamp: pulumi.String("4320h"),
+//					}, nil).Result(),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("examplePassword", exampleApplication.Password.ApplyT(func(password *azuread.ApplicationPasswordType) (*interface{}, error) {
+//				return &password[0].Value, nil
+//			}).(pulumi.Interface__PtrOutput))
+//			return nil
+//		})
+//	}
+//
 // ```
 //
 // *Create application from a gallery template*
